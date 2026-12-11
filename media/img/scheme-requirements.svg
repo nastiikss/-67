@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-labelledby="t d">
+  <title id="t">Требования к циклическому алгоритму</title>
+  <desc id="d">Шесть обязательных требований к циклу: входные данные, начальные значения, условие продолжения, шаг, обработка и условие выхода.</desc>
+  <rect width="900" height="520" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1c2b">Требования к циклическому алгоритму</text>
+  <text x="40" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#5f7a8f">Перед написанием цикла ответьте на шесть вопросов — это и есть требования</text>
+
+  <!-- Row 1 -->
+  <rect x="40" y="92" width="400" height="96" rx="10" fill="#f2f8fc" stroke="#cfdfec" stroke-width="1.5"/>
+  <circle cx="66" cy="118" r="13" fill="#0284c7"/>
+  <text x="66" y="123" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="88" y="123" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#071623">Входные данные</text>
+  <text x="88" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#526c82">Диапазон, тип, пустые строки, границы значений.</text>
+  <text x="88" y="166" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#5f7a8f">Пример: таблица A2:D500, даты в колонке A.</text>
+
+  <rect x="460" y="92" width="400" height="96" rx="10" fill="#f2f8fc" stroke="#cfdfec" stroke-width="1.5"/>
+  <circle cx="486" cy="118" r="13" fill="#2563eb"/>
+  <text x="486" y="123" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="508" y="123" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#071623">Начальные значения</text>
+  <text x="508" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#526c82">Счётчик, сумма, флаг «найдено» до первого шага.</text>
+  <text x="508" y="166" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#5f7a8f">Пример: total = 0, i = 2, found = False.</text>
+
+  <!-- Row 2 -->
+  <rect x="40" y="202" width="400" height="96" rx="10" fill="#f2f8fc" stroke="#cfdfec" stroke-width="1.5"/>
+  <circle cx="66" cy="228" r="13" fill="#0ea5e9"/>
+  <text x="66" y="233" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="88" y="233" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#071623">Условие продолжения</text>
+  <text x="88" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#526c82">Проверяемое выражение, а не «примерно так».</text>
+  <text x="88" y="276" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#5f7a8f">Пример: i &lt;= lastRow и Cells(i, 1) &lt;&gt; "".</text>
+
+  <rect x="460" y="202" width="400" height="96" rx="10" fill="#f2f8fc" stroke="#cfdfec" stroke-width="1.5"/>
+  <circle cx="486" cy="228" r="13" fill="#2563eb"/>
+  <text x="486" y="233" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="508" y="233" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#071623">Шаг изменения</text>
+  <text x="508" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#526c82">Что меняется каждый проход и на сколько.</text>
+  <text x="508" y="276" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#5f7a8f">Пример: i = i + 1 или переход к следующей записи.</text>
+
+  <!-- Row 3 -->
+  <rect x="40" y="312" width="400" height="96" rx="10" fill="#f2f8fc" stroke="#cfdfec" stroke-width="1.5"/>
+  <circle cx="66" cy="338" r="13" fill="#0369a1"/>
+  <text x="66" y="343" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="88" y="343" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#071623">Обработка элемента</text>
+  <text x="88" y="366" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#526c82">Действие внутри тела цикла — одинаковое для всех.</text>
+  <text x="88" y="386" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#5f7a8f">Пример: если сумма &gt; 0, добавить её в итог.</text>
+
+  <rect x="460" y="312" width="400" height="96" rx="10" fill="#f2f8fc" stroke="#cfdfec" stroke-width="1.5"/>
+  <circle cx="486" cy="338" r="13" fill="#0ea5e9"/>
+  <text x="486" y="343" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+  <text x="508" y="343" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#071623">Условие выхода</text>
+  <text x="508" y="366" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#526c82">Когда цикл завершается — по счётчику или событию.</text>
+  <text x="508" y="386" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#5f7a8f">Пример: пустая строка → Exit Do.</text>
+
+  <!-- Bottom -->
+  <rect x="40" y="430" width="820" height="66" rx="12" fill="#eef7fd" stroke="#7dd3fc" stroke-width="1.5"/>
+  <text x="62" y="456" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#075985">Проверка требований</text>
+  <text x="62" y="480" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e3a52">Цикл не должен «зависать»: каждый проход обязан приближать условие к завершению. Это главный критерий приёмки.</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-labelledby="t d">
+  <title id="t">Организация хранения и обработки данных</title>
+  <desc id="d">Путь данных: лист Excel, массив в памяти, коллекция или словарь, файл или база данных; пример быстрого чтения диапазона в массив.</desc>
+  <rect width="900" height="520" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1c2b">Где хранить данные</text>
+  <text x="40" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#5f7a8f">Каждое обращение к ячейке — медленная операция. Данные лучше сначала считать в память</text>
+
+  <!-- Pipeline -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="40" y="98" width="180" height="146" rx="12" fill="#f2f8fc" stroke="#cfdfec" stroke-width="1.5"/>
+    <rect x="40" y="98" width="7" height="146" rx="3.5" fill="#0284c7"/>
+    <text x="62" y="128" font-size="13.5" font-weight="700" fill="#071623">Лист Excel</text>
+    <text x="62" y="150" font-size="11" fill="#526c82">таблица на листе —</text>
+    <text x="62" y="168" font-size="11" fill="#526c82">источник и результат</text>
+    <text x="62" y="198" font-size="11" fill="#5f7a8f">Range, Cells, ListObject</text>
+    <text x="62" y="220" font-size="11" fill="#0b4a6f">медленно по ячейкам</text>
+
+    <rect x="260" y="98" width="180" height="146" rx="12" fill="#eef7fd" stroke="#d9ecf8" stroke-width="1.5"/>
+    <rect x="260" y="98" width="7" height="146" rx="3.5" fill="#0ea5e9"/>
+    <text x="282" y="128" font-size="13.5" font-weight="700" fill="#071623">Массив</text>
+    <text x="282" y="150" font-size="11" fill="#526c82">все строки сразу</text>
+    <text x="282" y="168" font-size="11" fill="#526c82">в оперативной памяти</text>
+    <text x="282" y="198" font-size="11" fill="#5f7a8f">Dim a(); a = .Value</text>
+    <text x="282" y="220" font-size="11" fill="#075985">очень быстро</text>
+
+    <rect x="480" y="98" width="180" height="146" rx="12" fill="#f5faff" stroke="#dbeafe" stroke-width="1.5"/>
+    <rect x="480" y="98" width="7" height="146" rx="3.5" fill="#2563eb"/>
+    <text x="502" y="128" font-size="13.5" font-weight="700" fill="#071623">Коллекция</text>
+    <text x="502" y="150" font-size="11" fill="#526c82">ключ → значение,</text>
+    <text x="502" y="168" font-size="11" fill="#526c82">уникальные записи</text>
+    <text x="502" y="198" font-size="11" fill="#5f7a8f">Collection, Dictionary</text>
+    <text x="502" y="220" font-size="11" fill="#075985">быстрый поиск</text>
+
+    <rect x="700" y="98" width="160" height="146" rx="12" fill="#f5faff" stroke="#93c5fd" stroke-width="1.5"/>
+    <rect x="700" y="98" width="7" height="146" rx="3.5" fill="#2563eb"/>
+    <text x="722" y="128" font-size="13.5" font-weight="700" fill="#071623">Файл / БД</text>
+    <text x="722" y="150" font-size="11" fill="#46617a">CSV, xlsx, Access,</text>
+    <text x="722" y="168" font-size="11" fill="#46617a">SQL-сервер</text>
+    <text x="722" y="198" font-size="11" fill="#46617a">между запусками</text>
+    <text x="722" y="220" font-size="11" fill="#1e40af">долговременно</text>
+  </g>
+
+  <!-- Arrows -->
+  <g stroke="#7f9ab0" stroke-width="2" fill="none">
+    <path d="M220 171 H252" marker-end="url(#a1)"/>
+    <path d="M440 171 H472" marker-end="url(#a1)"/>
+    <path d="M660 171 H692" marker-end="url(#a1)"/>
+  </g>
+  <defs>
+    <marker id="a1" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#7f9ab0"/></marker>
+  </defs>
+
+  <!-- Code sample -->
+  <rect x="40" y="272" width="820" height="180" rx="12" fill="#0b1c2b"/>
+  <text x="64" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#bae6fd">Правильный шаблон: чтение одним блоком</text>
+  <g font-family="Consolas, Courier New, monospace" font-size="12.5">
+    <text x="64" y="326" fill="#d3e4f0">Dim data As Variant, i As Long, total As Double</text>
+    <text x="64" y="348" fill="#d3e4f0">data = Worksheets("Продажи").Range("A2:D1000").Value</text>
+    <text x="64" y="370" fill="#bae6fd">For i = 1 To UBound(data, 1)</text>
+    <text x="80" y="392" fill="#d3e4f0">total = total + data(i, 4)</text>
+    <text x="64" y="414" fill="#bae6fd">Next i</text>
+    <text x="64" y="436" fill="#d3e4f0">Range("F2").Value = total</text>
+  </g>
+
+  <!-- Note -->
+  <text x="40" y="480" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#5f7a8f">999 строк × обращение к ячейке ≈ секунды. Один массив и один вывод — миллисекунды.</text>
+  <text x="40" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#5f7a8f">Массив, полученный из .Value, всегда двумерный: (строка, столбец), нумерация с 1.</text>
+</svg>

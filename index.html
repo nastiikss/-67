@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Автоматизация Excel средствами VBA — СРС 1.4 | Хан Анастасия</title>
+  <meta name="description" content="СРС 1.4, РО 1.4: 24 темы автоматизации Excel средствами VBA. Хан Анастасия Евгеньевна, группа 2-ПВТ-25-2.">
+  <meta name="theme-color" content="#0b5f86">
+  <link rel="icon" href="media/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/workspace.css">
+  <script>
+    try {
+      var saved = JSON.parse(localStorage.getItem('khan-vba-1.4-theme'));
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch (error) { /* тема по умолчанию — светлая */ }
+  </script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="cmdbar">
+    <a class="cmdbar__brand" href="#top" aria-label="VBA Workbench — в начало">
+      <span class="cmdbar__logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="3" width="18" height="18" rx="3.5" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M3 9h18M9 9v12M15 9v12" stroke="currentColor" stroke-width="1.1" opacity=".65"/>
+          <rect x="9.6" y="9.6" width="5.2" height="5.2" rx="1" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="cmdbar__title">VBA Workbench<span>СРС 1.4</span></span>
+    </a>
+    <div class="cmdbar__center">
+      <a class="cmdbar__home" href="#catalog">Каталог тем</a>
+      <span class="cmdbar__sep" aria-hidden="true">/</span>
+      <span class="cmdbar__crumb" id="shell-crumb">24 темы</span>
+    </div>
+    <div class="cmdbar__actions">
+      <span class="cmdbar__status"><span class="dot" aria-hidden="true"></span>ПМ 01 · РО 1.4</span>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="icon-moon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="page" id="top">
+    <main id="main">
+      <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+        <header class="overview">
+          <div class="overview__intro">
+            <p class="eyebrow">ПМ 01 · РО 1.4 · 2026–2027</p>
+            <h1 id="catalog-title">Автоматизация Excel <span>средствами VBA</span></h1>
+            <p class="overview__lead">24 темы на одной странице: теория, инфографика, примеры кода, таблицы и видео. Выберите тему на панели — материал откроется в рабочей области.</p>
+            <p class="overview__student">
+              <img src="media/img/avatar.svg" width="46" height="46" alt="">
+              <span><strong>Хан Анастасия Евгеньевна</strong>группа 2-ПВТ-25-2 · курс 2 · СРС 1.4</span>
+            </p>
+          </div>
+          <div class="overview__panel">
+            <div class="console">
+              <p class="console__label"><span class="console__dot" aria-hidden="true"></span>Пульт поиска</p>
+              <div class="search">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+                  <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <label class="visually-hidden" for="topic-search">Поиск по темам</label>
+                <input id="topic-search" type="search" placeholder="Введите: цикл, диапазон, отчёт" autocomplete="off">
+              </div>
+              <div class="console__row">
+                <p class="search-count" id="search-count">24 темы</p>
+                <span class="console__hint">5 разделов · 24 темы</span>
+              </div>
+              <div class="filter" id="group-filter" role="group" aria-label="Фильтр по разделам"></div>
+            </div>
+          </div>
+        </header>
+
+        <div class="board" id="catalog-board"></div>
+        <p class="catalog__empty" id="catalog-empty" hidden>Ничего не найдено — попробуйте другое слово или снимите фильтр раздела.</p>
+      </section>
+
+      <section class="topic-view" id="topic-view" aria-label="Материал темы" hidden>
+        <div class="stepper">
+          <a class="stepper__back" href="#catalog">
+            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Все темы
+          </a>
+          <div class="stepper__track" id="chapter-strip" role="navigation" aria-label="Быстрый переход по темам"></div>
+        </div>
+
+        <div class="topics">
+<section class="topic" id="tema-1" aria-labelledby="t1-title">
+          <div class="topic__head">
+            <span class="topic__num">01</span>
+            <h2 id="t1-title">Структура проекта VBA</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Проект VBA — это все модули, формы и классы, которые хранятся внутри одной книги Excel с поддержкой макросов (<code>.xlsm</code>). Редактор открывается клавишами <span class="kbd">Alt</span> + <span class="kbd">F11</span>, а дерево проекта видно в окне <em>Project Explorer</em> (<span class="kbd">Ctrl</span> + <span class="kbd">R</span>).</p>
+              <p>Проект не существует отдельно от книги: скопировали файл — скопировался и код. Поэтому перед началом работы книгу сохраняют в формате <code>.xlsm</code>, иначе Excel предложит сохранить только данные и удалит макросы.</p>
+              <h3>Из чего состоит проект</h3>
+              <table class="table">
+                <caption>Компоненты проекта VBA</caption>
+                <thead>
+                  <tr><th>Компонент</th><th>Назначение</th><th>Пример</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Microsoft Excel Objects</td><td>Код листов и самой книги, события</td><td><code>ThisWorkbook</code>, <code>Лист1</code></td></tr>
+                  <tr><td>Modules</td><td>Обычные модули с процедурами <code>Sub</code> и <code>Function</code></td><td><code>Module1</code></td></tr>
+                  <tr><td>Forms</td><td>Пользовательские окна с полями и кнопками</td><td><code>UserForm1</code></td></tr>
+                  <tr><td>Class Modules</td><td>Собственные классы: поля, свойства, методы</td><td><code>clsОтчёт</code></td></tr>
+                  <tr><td>References</td><td>Подключённые библиотеки объектов</td><td><code>Scripting.Dictionary</code></td></tr>
+                </tbody>
+              </table>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>Module1</span><span>VBA</span></div>
+                <pre><code><span class="kw">Sub</span> Привет()
+    MsgBox "Проект VBA работает", vbInformation
+<span class="kw">End Sub</span></code></pre>
+              </div>
+              <div class="callout"><strong>Практика.</strong> Создайте книгу, сохраните её как <code>.xlsm</code>, откройте редактор и добавьте модуль: вставка → Module. Процедуру из примера можно запустить клавишей <span class="kbd">F5</span>.</div>
+              <p class="source"><span class="source__label">Источник:</span> <a href="https://learn.microsoft.com/en-us/office/vba/api/overview/excel" target="_blank" rel="noopener">Microsoft Learn — Excel VBA reference</a>.</p>
+            </div>
+            <figure class="figure figure--diagram">
+              <button class="figure__zoom" type="button" aria-label="Увеличить схему структуры проекта VBA">
+                <img src="media/img/scheme-project.svg" width="900" height="560" alt="Дерево проекта VBA: книга, объекты листов, формы, модули, классы и ссылки" loading="lazy">
+              </button>
+              <figcaption>Схема: компоненты проекта VBA и что в них хранится. Рисунок автора сайта.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-2" aria-labelledby="t2-title">
+          <div class="topic__head">
+            <span class="topic__num">02</span>
+            <h2 id="t2-title">Отличие макросов от встроенных функций Excel</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Встроенная функция — это готовый расчёт, который живёт в формуле ячейки: <code>СУММ</code>, <code>ВПР</code>, <code>СЧЁТЕСЛИ</code>. Она получает значения и возвращает результат, но не умеет нажимать кнопки, создавать листы или сохранять файлы.</p>
+              <p>Макрос — это программа на VBA, которая управляет книгой: форматирует диапазоны, переносит данные, формирует отчёты, открывает формы. Макрос может не возвращать значение вообще: его смысл — выполнить последовательность действий.</p>
+              <table class="table">
+                <caption>Сравнение возможностей</caption>
+                <thead>
+                  <tr><th>Критерий</th><th>Встроенная функция</th><th>Макрос / функция VBA</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Где работает</td><td>В формуле ячейки</td><td>В книге, листах, файлах</td></tr>
+                  <tr><td>Результат</td><td>Значение</td><td>Действие или значение</td></tr>
+                  <tr><td>Реакция на события</td><td>Нет</td><td>Да: открытие книги, изменение ячейки</td></tr>
+                  <tr><td>Формат файла</td><td>Любой</td><td>Только <code>.xlsm</code> (или <code>.xlsb</code>)</td></tr>
+                </tbody>
+              </table>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>Пример макроса-действия</span><span>VBA</span></div>
+                <pre><code><span class="kw">Sub</span> ПодготовитьОтчёт()
+    <span class="kw">With</span> Worksheets("Отчёт").Range("A1:F20")
+        .Font.Name = "Calibri"
+        .Borders.LineStyle = xlContinuous
+        .Columns.AutoFit
+    <span class="kw">End With</span>
+<span class="kw">End Sub</span></code></pre>
+              </div>
+              <div class="callout callout--warn"><strong>Важно.</strong> Макросы отключаются политикой безопасности. Файл <code>.xlsm</code> нужно открывать из доверенной папки или разрешать макросы вручную — это осознанное решение пользователя.</div>
+              <p class="source"><span class="source__label">Источник:</span> <a href="https://learn.microsoft.com/en-us/office/vba/language/reference/statements" target="_blank" rel="noopener">Microsoft Learn — операторы VBA</a>.</p>
+            </div>
+            <figure class="figure figure--diagram">
+              <button class="figure__zoom" type="button" aria-label="Увеличить схему сравнения Sub и Function">
+                <img src="media/img/scheme-macro-vs-function.svg" width="900" height="560" alt="Две панели: Sub выполняет действие, Function возвращает значение" loading="lazy">
+              </button>
+              <figcaption>Схема: чем макрос-действие отличается от функции-расчёта. Рисунок автора сайта.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-3" aria-labelledby="t3-title">
+          <div class="topic__head">
+            <span class="topic__num">03</span>
+            <h2 id="t3-title">Задачи и цели в проектировании кода</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Цель отвечает на вопрос «зачем мы пишем код», задача — на вопрос «что конкретно нужно сделать». Без цели проект расползается: появляются функции «на всякий случай», а результат невозможно проверить.</p>
+              <ul>
+                <li><strong>Цель:</strong> сократить подготовку отчёта с 40 до 5 минут без ручного переноса данных.</li>
+                <li><strong>Задачи:</strong> собрать данные с трёх листов, отфильтровать период, посчитать итоги, сформировать лист «Отчёт», проверить суммы.</li>
+                <li><strong>Процедуры:</strong> <code>СобратьДанные</code>, <code>Отфильтровать</code>, <code>СформироватьОтчёт</code>, <code>ПроверитьИтоги</code>.</li>
+                <li><strong>Тесты:</strong> каждый пункт проверяется на контрольном наборе данных.</li>
+              </ul>
+              <p>Цель удобно проверять по критериям SMART: конкретность, измеримость, достижимость, значимость и срок. Для учебного проекта роль срока играет дата защиты, а измеримость — время выполнения и число ошибок.</p>
+              <div class="compare">
+                <div class="compare__item">
+                  <h3>Плохая формулировка</h3>
+                  <p>«Сделать автоматизацию, чтобы было удобнее» — непонятно, что автоматизировать и когда закончить.</p>
+                </div>
+                <div class="compare__item">
+                  <h3>Рабочая формулировка</h3>
+                  <p>«Сократить сборку отчёта до 5 минут к 30 июня, исключив ручной перенос строк».</p>
+                </div>
+              </div>
+              <p class="source"><span class="source__label">Источники:</span> <a href="https://ru.wikipedia.org/wiki/SMART" target="_blank" rel="noopener">SMART</a>, <a href="https://en.wikipedia.org/wiki/Software_requirements" target="_blank" rel="noopener">Software requirements</a>.</p>
+            </div>
+            <figure class="figure">
+              <button class="figure__zoom" type="button" aria-label="Увеличить фотографию доски с планом">
+                <img src="media/img/planning-whiteboard.jpg" width="1280" height="960" alt="Белая доска с записями идей и планом работ" loading="lazy">
+              </button>
+              <figcaption>Идеи и задачи фиксируют на доске, чтобы ничего не потерять. Фото: Minh Nguyen, Wikimedia Commons, CC BY-SA 4.0.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-4" aria-labelledby="t4-title">
+          <div class="topic__head">
+            <span class="topic__num">04</span>
+            <h2 id="t4-title">Постановка цели для автоматизации отчёта</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Цель автоматизации отчёта формулируется по шаблону: <strong>сократить процесс с X до Y к дате за счёт средства</strong>. В шаблоне есть исходное состояние, целевое состояние, срок и способ — этого достаточно, чтобы проект можно было принять.</p>
+              <h3>Измеримые показатели</h3>
+              <ul>
+                <li>время подготовки одного отчёта (минуты);</li>
+                <li>количество ручных операций и переносов;</li>
+                <li>число ошибок на 100 строк данных;</li>
+                <li>повторяемость: одинаковый результат при повторном запуске.</li>
+              </ul>
+              <p>Критерий приёмки лучше записать числом: «на тестовом наборе из 500 строк макрос выполняется не дольше 5 секунд и совпадает с эталонной сводкой по контрольным суммам».</p>
+              <div class="callout"><strong>Формула цели.</strong> «Сократить подготовку ежемесячного отчёта с 40 до 5 минут и исключить ошибки переноса к 30 июня, автоматизировав выгрузку и сводку средствами VBA».</div>
+              <div class="compare">
+                <div class="compare__item">
+                  <h3>Было</h3>
+                  <p>3 файла, 40 минут, ручной перенос, проверка «на глаз», ошибки при копировании.</p>
+                </div>
+                <div class="compare__item">
+                  <h3>Стало</h3>
+                  <p>Одна кнопка, 5 минут, единый источник данных, автоматическая сверка итогов.</p>
+                </div>
+              </div>
+              <p class="source"><span class="source__label">Источник:</span> <a href="https://ru.wikipedia.org/wiki/SMART" target="_blank" rel="noopener">SMART — критерии постановки цели</a>.</p>
+            </div>
+            <figure class="figure figure--diagram">
+              <button class="figure__zoom" type="button" aria-label="Увеличить схему SMART-цели">
+                <img src="media/img/scheme-smart.svg" width="900" height="520" alt="Пять критериев SMART и пример цели автоматизации отчёта" loading="lazy">
+              </button>
+              <figcaption>Схема: SMART-цель на примере ежемесячного отчёта. Рисунок автора сайта.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-5" aria-labelledby="t5-title">
+          <div class="topic__head">
+            <span class="topic__num">05</span>
+            <h2 id="t5-title">Документирование цели и задач проекта</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Документ проекта — это не бюрократия, а способ не забыть договорённости. Достаточно одной страницы: проблема, цель, задачи, входные и выходные данные, критерии приёмки, ограничения и план проверки.</p>
+              <ol class="steps">
+                <li><strong>Проблема.</strong> Что сейчас делается вручную и сколько это занимает.</li>
+                <li><strong>Цель.</strong> Измеримый результат и срок.</li>
+                <li><strong>Задачи.</strong> Проверяемые шаги, каждый — будущая процедура.</li>
+                <li><strong>Данные.</strong> Откуда берём, куда записываем, что считается ошибкой.</li>
+                <li><strong>Приёмка.</strong> Как проверим, что результат верный.</li>
+                <li><strong>Ограничения.</strong> Версия Excel, запрет на внешние библиотеки, доступ к папкам.</li>
+              </ol>
+              <p>В коде документируют <em>причины</em>, а не очевидные действия. Комментарий «увеличиваем счётчик» бесполезен, а «пропускаем строки с пустой датой: они попадают в отчёт как нулевые» объясняет решение.</p>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>Комментарии, которые помогают</span><span>VBA</span></div>
+                <pre><code><span class="kw">Option Explicit</span>
+
+<span class="cm">' Даты в выгрузке бывают текстом: приводим к Date,</span>
+<span class="cm">' иначе фильтр по периоду молча пропустит строки.</span>
+<span class="kw">If</span> IsDate(cell.Value) <span class="kw">Then</span> d = CDate(cell.Value)</code></pre>
+              </div>
+              <div class="callout"><strong>Правило.</strong> Имена процедур и переменных должны читаться как фразы: <code>СформироватьОтчёт</code>, <code>lastRow</code>, <code>totalSum</code>. Тогда половина документации уже находится в коде.</div>
+              <p class="source"><span class="source__label">Источник:</span> <a href="https://en.wikipedia.org/wiki/Software_requirements" target="_blank" rel="noopener">Software requirements — документирование требований</a>.</p>
+            </div>
+            <figure class="figure">
+              <button class="figure__zoom" type="button" aria-label="Увеличить фотографию записей требований">
+                <img src="media/img/docs-laptop.jpg" width="1280" height="853" alt="Рука записывает требования в блокнот рядом с ноутбуком" loading="lazy">
+              </button>
+              <figcaption>Требования фиксируют письменно: что делает макрос и как проверяется результат. Фото: Shixart1985, Wikimedia Commons, CC BY 2.0.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-6" aria-labelledby="t6-title">
+          <div class="topic__head">
+            <span class="topic__num">06</span>
+            <h2 id="t6-title">Абсолютная и относительная адресация ячеек при выполнении макросов</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>В формулах Excel ссылка <code>A1</code> относительная: при копировании она сдвигается. Ссылка <code>$A$1</code> абсолютная: столбец и строка заморожены. Символ <code>$</code> переключается клавишей <span class="kbd">F4</span> при редактировании формулы.</p>
+              <p>В коде VBA адрес <code>Range("A1")</code> всегда указывает на A1 — «относительности» здесь нет. Но если макрос <em>записывает формулу</em> в ячейку, Excel сохраняет поведение ссылки: относительная будет сдвигаться при копировании, абсолютная — нет.</p>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>Три способа обратиться к ячейке</span><span>VBA</span></div>
+                <pre><code><span class="cm">' формула со сдвигом при копировании</span>
+Range("B2").Formula = "=A1"
+
+<span class="cm">' формула с замороженным адресом</span>
+Range("B2").Formula = "=$A$1"
+
+<span class="cm">' значение без формулы</span>
+Range("B2").Value = Range("A1").Value
+
+<span class="cm">' смещение от текущей ячейки</span>
+ActiveCell.Offset(1, 0).Value = "ниже на строку"</code></pre>
+              </div>
+              <table class="table">
+                <caption>Виды ссылок</caption>
+                <thead><tr><th>Ссылка</th><th>Что фиксируется</th><th>Когда использовать</th></tr></thead>
+                <tbody>
+                  <tr><td><code>A1</code></td><td>Ничего</td><td>Автозаполнение списков, построчные расчёты</td></tr>
+                  <tr><td><code>$A$1</code></td><td>Столбец и строка</td><td>Ставка, справочник, один итог</td></tr>
+                  <tr><td><code>A$1</code></td><td>Строка</td><td>Заголовки таблицы</td></tr>
+                  <tr><td><code>$A1</code></td><td>Столбец</td><td>Параметры по строкам</td></tr>
+                </tbody>
+              </table>
+              <div class="callout callout--warn"><strong>Ошибка новичка.</strong> Записать <code>Range("A1").Formula = "=B1"</code> и скопировать формулу вниз, ожидая, что все строки будут ссылаться на B1. Без <code>$</code> каждая строка сдвинется.</div>
+              <p class="source"><span class="source__label">Источник:</span> <a href="https://learn.microsoft.com/en-us/office/vba/api/excel.range.offset" target="_blank" rel="noopener">Microsoft Learn — Range.Offset</a>.</p>
+            </div>
+            <figure class="figure figure--diagram">
+              <button class="figure__zoom" type="button" aria-label="Увеличить схему относительной и абсолютной адресации">
+                <img src="media/img/scheme-address.svg" width="900" height="560" alt="Две таблицы: A1 сдвигается при копировании, $A$1 остаётся на месте" loading="lazy">
+              </button>
+              <figcaption>Схема: поведение относительных, абсолютных и смешанных ссылок. Рисунок автора сайта.</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="topic" id="tema-7" aria-labelledby="t7-title">
+          <div class="topic__head">
+            <span class="topic__num">07</span>
+            <h2 id="t7-title">Постановка задач автоматизации средствами VBA</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Задача автоматизации описывает конкретное действие, которое выполнит макрос. Хорошая задача содержит вход, действие и проверяемый результат — тогда её легко превратить в процедуру и в пункт тест-плана.</p>
+              <table class="table">
+                <caption>Декомпозиция цели «отчёт за 5 минут»</caption>
+                <thead><tr><th>Задача</th><th>Вход</th><th>Результат</th><th>Процедура</th></tr></thead>
+                <tbody>
+                  <tr><td>Собрать данные</td><td>3 файла, листы «Продажи»</td><td>Один массив строк</td><td><code>СобратьДанные</code></td></tr>
+                  <tr><td>Отфильтровать период</td><td>Массив и даты начала/конца</td><td>Отфильтрованный массив</td><td><code>ОтфильтроватьПериод</code></td></tr>
+                  <tr><td>Посчитать итоги</td><td>Массив за период</td><td>Сводка по менеджерам</td><td><code>ПосчитатьИтоги</code></td></tr>
+                  <tr><td>Сформировать лист</td><td>Сводка и шаблон</td><td>Лист «Отчёт»</td><td><code>СформироватьОтчёт</code></td></tr>
+                </tbody>
+              </table>
+              <p>Задачи формулируются глаголом в неопределённой форме: «собрать», «отфильтровать», «посчитать», «сформировать», «проверить». Если задачу нельзя проверить отдельно, она слишком крупная.</p>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>Главная процедура-сценарий</span><span>VBA</span></div>
+                <pre><code><span class="kw">Sub</span> ЗапуститьОтчёт()
+    <span class="kw">Dim</span> data <span class="kw">As</span> Variant
+    data = СобратьДанные("C:\Отчёты")
+    data = ОтфильтроватьПериод(data, DateSerial(2026, 5, 1), DateSerial(2026, 5, 31))
+    ПосчитатьИтоги data
+    СформироватьОтчёт "Май 2026"
+    MsgBox "Отчёт готов", vbInformation
+<span class="kw">End Sub</span></code></pre>
+              </div>
+              <div class="callout"><strong>Совет.</strong> Сначала пишите сценарий из вызовов процедур, а сами процедуры реализуйте по одной. Так проект остаётся работоспособным на каждом шаге.</div>
+              <p class="source"><span class="source__label">Источник:</span> <a href="https://en.wikipedia.org/wiki/Work_breakdown_structure" target="_blank" rel="noopener">Work breakdown structure</a>.</p>
+            </div>
+            <figure class="figure figure--diagram">
+              <button class="figure__zoom" type="button" aria-label="Увеличить схему декомпозиции задач">
+                <img src="media/img/scheme-wbs.svg" width="900" height="520" alt="Дерево задач: сбор данных, обработка, отчёт, проверка" loading="lazy">
+              </button>
+              <figcaption>Схема: декомпозиция цели на четыре проверяемых этапа. Рисунок автора сайта.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-8" aria-labelledby="t8-title">
+          <div class="topic__head">
+            <span class="topic__num">08</span>
+            <h2 id="t8-title">Автоматизация сортировки, фильтрации и формирования отчётов</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Типовой отчёт состоит из трёх операций: отсортировать данные, отфильтровать нужный период, перенести результат на отдельный лист. В VBA это делают методы <code>Sort</code> и <code>AutoFilter</code>, а перенос — копированием видимых строк.</p>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>Сортировка и фильтр</span><span>VBA</span></div>
+                <pre><code><span class="kw">With</span> Worksheets("Продажи").Range("A1:F500")
+    .Sort Key1:=.Columns(1), Order1:=xlAscending, _
+          Key2:=.Columns(4), Order2:=xlDescending, Header:=xlYes
+    .AutoFilter Field:=2, Criteria1:="&gt;=" &amp; DateSerial(2026, 5, 1), _
+                Operator:=xlAnd, Criteria2:="&lt;=" &amp; DateSerial(2026, 5, 31)
+<span class="kw">End With</span>
+
+<span class="cm">' копируем только видимые строки</span>
+Worksheets("Продажи").Range("A1:F500").SpecialCells(xlCellTypeVisible).Copy _
+    Destination:=Worksheets("Отчёт").Range("A5")</code></pre>
+              </div>
+              <p>Если отчёт нужен регулярно, лист-шаблон подготавливают заранее: заголовки, ширины колонок, форматы чисел. Макрос только очищает область данных и заполняет её новой сводкой.</p>
+              <div class="callout callout--warn"><strong>Осторожно с фильтром.</strong> Перед запуском снимите старый фильтр и убедитесь, что диапазон включает все строки. Иначе часть данных тихо останется за кадром.</div>
+              <p>Для больших таблиц (десятки тысяч строк) сортировку и агрегацию лучше выполнять в массиве, а на лист выводить уже готовую сводку — это в разы быстрее.</p>
+              <p class="source"><span class="source__label">Источники:</span> <a href="https://learn.microsoft.com/en-us/office/vba/api/excel.range.sort" target="_blank" rel="noopener">Range.Sort</a>, <a href="https://learn.microsoft.com/en-us/office/vba/api/excel.range.autofilter" target="_blank" rel="noopener">Range.AutoFilter</a>.</p>
+            </div>
+            <figure class="figure">
+              <button class="figure__zoom" type="button" aria-label="Увеличить скриншот таблицы Calc">
+                <img src="media/img/calc-csv.png" width="1174" height="831" alt="Таблица с числовыми данными в LibreOffice Calc: строки и колонки для сортировки" loading="lazy">
+              </button>
+              <figcaption>Таблица, которую удобно сортировать и фильтровать макросом. Скриншот: VulcanSphere, Wikimedia Commons, MPL 2.</figcaption>
+            </figure>
+            <figure class="topic-video">
+              <video controls preload="metadata" poster="media/img/video-excel-split.jpg" width="960" height="540">
+                <source src="media/video/excel-split.mp4" type="video/mp4">
+                Ваш браузер не поддерживает MP4. <a href="media/video/excel-split.mp4">Скачать видео</a>.
+              </video>
+              <figcaption>Видео: объединение и разделение текста в Excel — русская озвучка и субтитры. Практический пример по мотивам Umulhidayah, Wikimedia Commons, CC BY-SA 4.0.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-9" aria-labelledby="t9-title">
+          <div class="topic__head">
+            <span class="topic__num">09</span>
+            <h2 id="t9-title">Тестирование и анализ результатов выполнения макросов</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Макрос считается готовым, когда проверен на наборе данных, а не «работает у меня на одном файле». Тест-план для учебного проекта включает пять ситуаций.</p>
+              <ol class="steps">
+                <li><strong>Обычные данные.</strong> 20–50 строк, корректные даты и числа.</li>
+                <li><strong>Пустой набор.</strong> Только заголовки: макрос не должен падать.</li>
+                <li><strong>Границы.</strong> Дата ровно в начале и в конце периода.</li>
+                <li><strong>Грязные данные.</strong> Текстовые даты, лишние пробелы, дубликаты.</li>
+                <li><strong>Повторный запуск.</strong> Результат не дублируется и не «съезжает».</li>
+              </ol>
+              <p>Для анализа используют окно <em>Immediate</em> (<span class="kbd">Ctrl</span> + <span class="kbd">G</span>): <code>Debug.Print lastRow</code> выводит значения, <code>Stop</code> ставит точку останова, а <em>Watch</em> показывает переменную при каждом шаге.</p>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>Проверка и аккуратная ошибка</span><span>VBA</span></div>
+                <pre><code><span class="kw">On Error GoTo</span> Fail
+<span class="kw">If</span> lastRow &lt; 2 <span class="kw">Then</span>
+    MsgBox "Нет данных для отчёта", vbExclamation
+    <span class="kw">Exit Sub</span>
+<span class="kw">End If</span>
+Debug.Print "Строк: " &amp; lastRow - 1
+<span class="kw">Exit Sub</span>
+Fail:
+    MsgBox "Ошибка " &amp; Err.Number &amp; ": " &amp; Err.Description, vbCritical</code></pre>
+              </div>
+              <div class="callout"><strong>Правило.</strong> Тест фиксируется до написания кода: ожидаемое значение контрольной суммы, число строк, время выполнения. Иначе «вроде правильно» — не результат.</div>
+              <p class="source"><span class="source__label">Источник:</span> <a href="https://en.wikipedia.org/wiki/Software_testing" target="_blank" rel="noopener">Software testing</a>.</p>
+            </div>
+            <figure class="figure">
+              <button class="figure__zoom" type="button" aria-label="Увеличить изображение чек-листа">
+                <img src="media/img/checklist.png" width="1280" height="1280" alt="Планшет с чек-листом и ручкой: проверка пунктов тест-плана" loading="lazy">
+              </button>
+              <figcaption>Чек-лист тестирования: каждый пункт — отдельный сценарий. Изображение: Pixabay / Wikimedia Commons, CC0.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-10" aria-labelledby="t10-title">
+          <div class="topic__head">
+            <span class="topic__num">10</span>
+            <h2 id="t10-title">Основные типы данных языка VBA</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Тип данных определяет, какие значения может хранить переменная, сколько памяти она занимает и какие операции допустимы. В VBA тип указывают при объявлении: <code>Dim i As Long</code>.</p>
+              <table class="table">
+                <caption>Основные типы VBA</caption>
+                <thead><tr><th>Тип</th><th>Диапазон / смысл</th><th>Память</th><th>Пример использования</th></tr></thead>
+                <tbody>
+                  <tr><td><code>Byte</code></td><td>0…255</td><td>1 байт</td><td>Счётчик небольших циклов</td></tr>
+                  <tr><td><code>Integer</code></td><td>−32 768…32 767</td><td>2 байта</td><td>Небольшие индексы</td></tr>
+                  <tr><td><code>Long</code></td><td>±2,1 млрд</td><td>4 байта</td><td>Номера строк, счётчики</td></tr>
+                  <tr><td><code>Double</code></td><td>15 значащих цифр</td><td>8 байт</td><td>Дробные расчёты, суммы</td></tr>
+                  <tr><td><code>Currency</code></td><td>4 знака после запятой</td><td>8 байт</td><td>Деньги без ошибок округления</td></tr>
+                  <tr><td><code>String</code></td><td>Текст</td><td>Переменная</td><td>Имена, адреса, номера</td></tr>
+                  <tr><td><code>Boolean</code></td><td>True / False</td><td>2 байта</td><td>Флаги «найдено», «проверено»</td></tr>
+                  <tr><td><code>Date</code></td><td>100…9999 год</td><td>8 байт</td><td>Даты и время</td></tr>
+                  <tr><td><code>Variant</code></td><td>Любое значение</td><td>Зависит</td><td>Массивы из диапазона, универсальные данные</td></tr>
+                </tbody>
+              </table>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>Объявление и приведение типов</span><span>VBA</span></div>
+                <pre><code><span class="kw">Option Explicit</span>
+
+<span class="kw">Dim</span> lastRow <span class="kw">As</span> Long
+<span class="kw">Dim</span> price <span class="kw">As</span> Currency
+<span class="kw">Dim</span> orderDate <span class="kw">As</span> Date
+<span class="kw">Dim</span> ok <span class="kw">As</span> Boolean
+
+lastRow = CLng(Cells(Rows.Count, 1).End(xlUp).Row)
+price = CCur("1250,50")
+orderDate = CDate("31.05.2026")</code></pre>
+              </div>
+              <div class="callout callout--warn"><strong>Переполнение.</strong> Если записать 40 000 в <code>Integer</code>, возникнет ошибка 6. Для номеров строк всегда берите <code>Long</code>: в современных книгах строк больше 32 тысяч.</div>
+              <p class="source"><span class="source__label">Источник:</span> <a href="https://learn.microsoft.com/en-us/office/vba/language/reference/data-types" target="_blank" rel="noopener">Microsoft Learn — Data types</a>.</p>
+            </div>
+            <figure class="figure figure--diagram">
+              <button class="figure__zoom" type="button" aria-label="Увеличить схему типов данных VBA">
+                <img src="media/img/scheme-types.svg" width="900" height="560" alt="Карточки типов: числовые, текст и логика, дата, Variant и Object" loading="lazy">
+              </button>
+              <figcaption>Схема: группы типов данных и рекомендации по выбору. Рисунок автора сайта.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-11" aria-labelledby="t11-title">
+          <div class="topic__head">
+            <span class="topic__num">11</span>
+            <h2 id="t11-title">Структура проекта VBA</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>На практике проект удобно собирать по слоям: события книги, процедуры отчёта, интерфейс и вспомогательный класс. Тогда код не превращается в один модуль на тысячу строк.</p>
+              <ul>
+                <li><strong>ThisWorkbook</strong> — события книги: открытие, сохранение, закрытие.</li>
+                <li><strong>Module1 «Отчёт»</strong> — сбор данных, фильтрация, формирование листа.</li>
+                <li><strong>UserForm1</strong> — окно с выбором периода и кнопкой «Сформировать».</li>
+                <li><strong>clsОтчёт</strong> — класс с полями «период», «итог», методами расчёта.</li>
+              </ul>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>ThisWorkbook: событие открытия</span><span>VBA</span></div>
+                <pre><code><span class="kw">Private Sub</span> Workbook_Open()
+    <span class="cm">' при открытии проверяем, что книга не защищена от записи</span>
+    <span class="kw">If</span> ThisWorkbook.ReadOnly <span class="kw">Then</span>
+        MsgBox "Откройте книгу с правами на запись", vbExclamation
+    <span class="kw">End If</span>
+<span class="kw">End Sub</span></code></pre>
+              </div>
+              <p>Модули можно экспортировать в файлы <code>.bas</code> и импортировать обратно — это простой способ сделать резервную копию кода и перенести его в другую книгу. Формы экспортируются как <code>.frm</code> и <code>.frx</code>.</p>
+              <div class="callout"><strong>Практика.</strong> Назовите модули по смыслу («Данные», «Отчёт», «Интерфейс»), а не Module1, Module2. Через месяц вы скажете себе спасибо.</div>
+              <p class="source"><span class="source__label">Источник:</span> <a href="https://learn.microsoft.com/en-us/office/vba/api/overview/excel" target="_blank" rel="noopener">Microsoft Learn — Excel VBA reference</a>.</p>
+            </div>
+            <figure class="figure">
+              <button class="figure__zoom" type="button" aria-label="Увеличить скриншот редактора Basic IDE">
+                <img src="media/img/basic-ide.png" width="809" height="460" alt="Редактор Basic IDE: дерево проекта слева, код процедуры Main и окно сообщения" loading="lazy">
+              </button>
+              <figcaption>Среда Basic IDE: дерево проекта, код и результат запуска. Скриншот: Unareil, Wikimedia Commons, CC BY-SA 4.0.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-12" aria-labelledby="t12-title">
+          <div class="topic__head">
+            <span class="topic__num">12</span>
+            <h2 id="t12-title">Отличие макросов от встроенных функций Excel</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Запись макроса всегда создаёт <code>Sub</code>. Но если действие должно возвращать результат в ячейку, нужна <code>Function</code> — пользовательская функция (UDF). Она вызывается из формулы так же, как встроенная.</p>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>Пользовательская функция НДС</span><span>VBA</span></div>
+                <pre><code><span class="kw">Function</span> НДС(Сумма <span class="kw">As</span> Double, <span class="kw">Optional</span> Ставка <span class="kw">As</span> Double = 0.12) <span class="kw">As</span> Double
+    <span class="kw">If</span> Сумма &lt; 0 <span class="kw">Then</span>
+        НДС = 0
+    <span class="kw">Else</span>
+        НДС = Round(Сумма * Ставка, 2)
+    <span class="kw">End If</span>
+<span class="kw">End Function</span>
+
+<span class="cm">' в ячейке: =НДС(B2) или =НДС(B2; 0,2)</span></code></pre>
+              </div>
+              <p>У функций есть ограничения: они не должны менять другие ячейки, создавать листы или сохранять файл. Для таких действий используйте <code>Sub</code> и вызывайте его из интерфейса.</p>
+              <div class="compare">
+                <div class="compare__item">
+                  <h3>Выбирайте Sub</h3>
+                  <ul>
+                    <li>нужно изменить книгу;</li>
+                    <li>нужно показать форму или сообщение;</li>
+                    <li>действие запускается кнопкой.</li>
+                  </ul>
+                </div>
+                <div class="compare__item">
+                  <h3>Выбирайте Function</h3>
+                  <ul>
+                    <li>нужен расчёт в ячейке;</li>
+                    <li>результат используется в формуле;</li>
+                    <li>нет побочных эффектов.</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="source"><span class="source__label">Источник:</span> <a href="https://learn.microsoft.com/en-us/office/vba/language/reference/statements" target="_blank" rel="noopener">Microsoft Learn — операторы и процедуры VBA</a>.</p>
+            </div>
+            <figure class="figure">
+              <button class="figure__zoom" type="button" aria-label="Увеличить скриншот меню записи макроса">
+                <img src="media/img/macro-dialog.png" width="1280" height="682" alt="Меню табличного редактора с командой «Записать макрос» и списком макросов" loading="lazy">
+              </button>
+              <figcaption>Запись макроса создаёт процедуру Sub автоматически. Скриншот: JackPotte, Wikimedia Commons, CC BY-SA 3.0.</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="topic" id="tema-13" aria-labelledby="t13-title">
+          <div class="topic__head">
+            <span class="topic__num">13</span>
+            <h2 id="t13-title">Задачи и цели в проектировании кода</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Заказчик говорит: «сделайте отчёт, как в прошлом месяце, только быстрее». Это ещё не задача. Превращаем пожелание в список проверяемых работ: задаём вопросы о данных, формате и сроках.</p>
+              <table class="table">
+                <caption>Из пожелания — в план работ</caption>
+                <thead><tr><th>Задача</th><th>Приоритет</th><th>Оценка</th><th>Критерий готовности</th></tr></thead>
+                <tbody>
+                  <tr><td>Собрать продажи с трёх листов</td><td>Высокий</td><td>3 ч</td><td>Все строки на месте, суммы совпадают</td></tr>
+                  <tr><td>Отфильтровать месяц</td><td>Высокий</td><td>1 ч</td><td>Границы периода включены</td></tr>
+                  <tr><td>Сводка по менеджерам</td><td>Высокий</td><td>2 ч</td><td>Итоги сходятся с контрольной суммой</td></tr>
+                  <tr><td>Диаграмма по дням</td><td>Средний</td><td>2 ч</td><td>Ось дат без пропусков</td></tr>
+                  <tr><td>Кнопка запуска</td><td>Низкий</td><td>1 ч</td><td>Отчёт формируется в один клик</td></tr>
+                </tbody>
+              </table>
+              <p>Сначала закрываются задачи с высоким приоритетом — это минимально работающий отчёт. Диаграмма и кнопка добавляются после того, как проверены суммы: красивый график не компенсирует неверные данные.</p>
+              <div class="callout"><strong>Приём.</strong> Каждая задача должна помещаться в одну процедуру и в один пункт тест-плана. Если задача требует двух разных проверок — разделите её.</div>
+              <p class="source"><span class="source__label">Источники:</span> <a href="https://ru.wikipedia.org/wiki/SMART" target="_blank" rel="noopener">SMART</a>, <a href="https://en.wikipedia.org/wiki/Software_requirements" target="_blank" rel="noopener">Software requirements</a>.</p>
+            </div>
+            <figure class="figure">
+              <button class="figure__zoom" type="button" aria-label="Увеличить скриншот отчёта с диаграммой">
+                <img src="media/img/calc-chart.png" width="1014" height="700" alt="Таблица с данными и столбчатая диаграмма в LibreOffice Calc" loading="lazy">
+              </button>
+              <figcaption>Результат автоматизации: данные и диаграмма на одном листе. Скриншот: Yanpas, Wikimedia Commons, CC BY-SA 4.0.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-14" aria-labelledby="t14-title">
+          <div class="topic__head">
+            <span class="topic__num">14</span>
+            <h2 id="t14-title">Постановка цели для автоматизации отчёта</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Ниже — цель, которую можно защитить перед преподавателем и заказчиком. В ней есть исходное состояние, целевое, срок, средство и способ измерения.</p>
+              <div class="callout"><strong>Цель проекта.</strong> «Сократить подготовку ежемесячного отчёта отдела продаж с 40 до 5 минут к 30 июня 2026 года, автоматизировав сбор, фильтрацию и сводку данных средствами VBA, и снизить число ошибок переноса до нуля на тестовом наборе».</div>
+              <table class="table">
+                <caption>Показатели и способы измерения</caption>
+                <thead><tr><th>Показатель</th><th>Было</th><th>Цель</th><th>Как измеряем</th></tr></thead>
+                <tbody>
+                  <tr><td>Время подготовки</td><td>40 мин</td><td>5 мин</td><td>Секундомер, 3 запуска</td></tr>
+                  <tr><td>Ручные операции</td><td>12</td><td>1 (кнопка)</td><td>Наблюдение</td></tr>
+                  <tr><td>Ошибки в суммах</td><td>2 из 10 запусков</td><td>0</td><td>Сверка с эталоном</td></tr>
+                  <tr><td>Повторяемость</td><td>Зависит от исполнителя</td><td>Одинаковый результат</td><td>Повторный запуск</td></tr>
+                </tbody>
+              </table>
+              <p>К цели прилагаются риски: изменился формат выгрузки, появились пустые строки, книга защищена паролем. Для каждого риска заранее решают, что делает макрос — останавливается с понятным сообщением или пропускает строку.</p>
+              <p class="source"><span class="source__label">Источник:</span> <a href="https://ru.wikipedia.org/wiki/SMART" target="_blank" rel="noopener">SMART</a>.</p>
+            </div>
+            <figure class="figure">
+              <button class="figure__zoom" type="button" aria-label="Увеличить фотографию плана отчёта">
+                <img src="media/img/analytics-notebook.jpg" width="1280" height="854" alt="Вид сверху: блокнот с планом отчёта, рука с ручкой и ноутбук" loading="lazy">
+              </button>
+              <figcaption>План отчёта: цель, метрики и сроки записаны до начала работы. Фото: Shixart1985, Wikimedia Commons, CC BY 2.0.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-15" aria-labelledby="t15-title">
+          <div class="topic__head">
+            <span class="topic__num">15</span>
+            <h2 id="t15-title">Время жизни и область действия переменных в VBA</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Область действия отвечает на вопрос «кто видит переменную», время жизни — «как долго она существует». В VBA три уровня: процедура, модуль и проект.</p>
+              <ul>
+                <li><strong>Процедура.</strong> <code>Dim</code> внутри <code>Sub</code>: переменная создаётся при вызове и исчезает после завершения.</li>
+                <li><strong>Модуль.</strong> <code>Dim</code> или <code>Private</code> в начале модуля: видна всем процедурам модуля, живёт пока открыта книга.</li>
+                <li><strong>Проект.</strong> <code>Public</code> в начале модуля: видна из любого модуля проекта.</li>
+                <li><strong>Static.</strong> Локальная переменная, которая сохраняет значение между вызовами процедуры.</li>
+              </ul>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>Три уровня и Static</span><span>VBA</span></div>
+                <pre><code><span class="kw">Public</span> gBookTitle <span class="kw">As</span> String      <span class="cm">' уровень проекта</span>
+<span class="kw">Private</span> mCounter <span class="kw">As</span> Long        <span class="cm">' уровень модуля</span>
+
+<span class="kw">Sub</span> Счётчик()
+    <span class="kw">Static</span> calls <span class="kw">As</span> Long          <span class="cm">' живёт между вызовами</span>
+    <span class="kw">Dim</span> temp <span class="kw">As</span> Long            <span class="cm">' создаётся заново</span>
+    calls = calls + 1
+    temp = calls * 2
+    Debug.Print "Вызов №" &amp; calls &amp; ", temp=" &amp; temp
+<span class="kw">End Sub</span></code></pre>
+              </div>
+              <div class="callout callout--warn"><strong>Тень имени.</strong> Если локальная переменная называется так же, как модульная, локальная «перекрывает» её. Это частая причина «магия: значение не меняется».</div>
+              <p>Правило хорошего тона: объявляйте переменные как можно ближе к использованию, глобальные применяйте только для настроек, которые действительно нужны нескольким модулям.</p>
+              <p class="source"><span class="source__label">Источник:</span> <a href="https://learn.microsoft.com/en-us/office/vba/language/concepts/getting-started/declaring-variables" target="_blank" rel="noopener">Microsoft Learn — Declaring variables</a>.</p>
+            </div>
+            <figure class="figure figure--diagram">
+              <button class="figure__zoom" type="button" aria-label="Увеличить схему области действия переменных">
+                <img src="media/img/scheme-scope.svg" width="900" height="520" alt="Три вложенных уровня: проект, модуль, процедура; примеры Dim и Static" loading="lazy">
+              </button>
+              <figcaption>Схема: область действия и время жизни переменных. Рисунок автора сайта.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-16" aria-labelledby="t16-title">
+          <div class="topic__head">
+            <span class="topic__num">16</span>
+            <h2 id="t16-title">Организация хранения и обработки данных средствами VBA</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Данные в VBA живут в переменных, массивах, коллекциях и на листах. Главное правило производительности: читать диапазон одним обращением, обрабатывать в памяти, записывать результат тоже одним блоком.</p>
+              <table class="table">
+                <caption>Где хранить данные</caption>
+                <thead><tr><th>Способ</th><th>Когда подходит</th><th>Особенность</th></tr></thead>
+                <tbody>
+                  <tr><td>Переменная</td><td>Одно значение: итог, счётчик, флаг</td><td>Самое быстрое</td></tr>
+                  <tr><td>Массив</td><td>Таблица фиксированной структуры</td><td>Двумерный, индексы с 1</td></tr>
+                  <tr><td>Collection</td><td>Список объектов с добавлением</td><td>Доступ по индексу или ключу</td></tr>
+                  <tr><td>Dictionary</td><td>Уникальные ключи, группировка</td><td>Требует ссылку Scripting Runtime</td></tr>
+                  <tr><td>Лист Excel</td><td>Хранение между запусками</td><td>Медленнее памяти</td></tr>
+                </tbody>
+              </table>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>Чтение диапазона в массив</span><span>VBA</span></div>
+                <pre><code><span class="kw">Dim</span> data <span class="kw">As</span> Variant, i <span class="kw">As</span> Long, total <span class="kw">As</span> Double
+data = Worksheets("Продажи").Range("A2:D1000").Value
+
+<span class="kw">For</span> i = 1 <span class="kw">To</span> UBound(data, 1)
+    <span class="kw">If</span> IsNumeric(data(i, 4)) <span class="kw">Then</span> total = total + data(i, 4)
+<span class="kw">Next</span> i
+
+Range("F2").Value = total</code></pre>
+              </div>
+              <p>Для обмена с другими программами используют текстовые файлы и CSV: <code>Open ... For Output</code>, <code>Print #</code>, <code>Close</code>. Для сложных сценариев подключают <code>FileSystemObject</code> — но это уже внешняя библиотека, которую нужно указать в References.</p>
+              <p class="source"><span class="source__label">Источники:</span> <a href="https://learn.microsoft.com/en-us/office/vba/api/excel.range(object)" target="_blank" rel="noopener">Range object</a>, <a href="https://en.wikipedia.org/wiki/Variable_(computer_science)" target="_blank" rel="noopener">Variable</a>.</p>
+            </div>
+            <figure class="figure figure--diagram">
+              <button class="figure__zoom" type="button" aria-label="Увеличить схему хранения данных">
+                <img src="media/img/scheme-storage.svg" width="900" height="520" alt="Путь данных от листа к массиву, коллекции и файлу; пример чтения диапазона" loading="lazy">
+              </button>
+              <figcaption>Схема: где хранить данные и как читать диапазон быстро. Рисунок автора сайта.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-17" aria-labelledby="t17-title">
+          <div class="topic__head">
+            <span class="topic__num">17</span>
+            <h2 id="t17-title">Оператор присваивания и работа с выражениями в VBA</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Присваивание записывает значение в переменную или свойство: <code>total = total + price</code>. Ключевое слово <code>Let</code> необязательно и почти всегда опускается, а для объектов используют <code>Set</code>.</p>
+              <table class="table">
+                <caption>Операторы VBA</caption>
+                <thead><tr><th>Группа</th><th>Операторы</th><th>Пример</th></tr></thead>
+                <tbody>
+                  <tr><td>Арифметика</td><td><code>+ − * / \ Mod ^</code></td><td><code>rest = 17 Mod 5</code></td></tr>
+                  <tr><td>Склейка строк</td><td><code>&amp;</code></td><td><code>"Строк: " &amp; n</code></td></tr>
+                  <tr><td>Сравнение</td><td><code>= &lt;&gt; &gt; &lt; &gt;= &lt;=</code></td><td><code>If total &gt; 0 Then</code></td></tr>
+                  <tr><td>Логика</td><td><code>And Or Not Xor</code></td><td><code>If a &gt; 0 And b &gt; 0 Then</code></td></tr>
+                </tbody>
+              </table>
+              <p>Порядок вычислений привычный: сначала степень, затем умножение и деление, потом сложение и вычитание. Скобки меняют порядок и делают намерение явным. Дробную часть от целой отделяет точка: <code>0.12</code>, а не <code>0,12</code>.</p>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>Выражения и округление</span><span>VBA</span></div>
+                <pre><code><span class="kw">Dim</span> sum <span class="kw">As</span> Double, vat <span class="kw">As</span> Double
+sum = 1250.5
+vat = Round(sum * 0.12, 2)
+Debug.Print "НДС: " &amp; Format(vat, "0.00") &amp; " тг"
+
+<span class="cm">' целочисленное деление и остаток</span>
+Debug.Print 17 \ 5      <span class="cm">' 3</span>
+Debug.Print 17 Mod 5    <span class="cm">' 2</span>
+
+<span class="cm">' ссылка на объект — только через Set</span>
+<span class="kw">Dim</span> r <span class="kw">As</span> Range
+<span class="kw">Set</span> r = Worksheets(1).Range("A1")</code></pre>
+              </div>
+              <div class="callout callout--warn"><strong>Неявные преобразования.</strong> <code>"5" + 3</code> и <code>"5" &amp; 3</code> дают разный результат: число 8 и строку «53». Указывайте типы и приводите значения явно.</div>
+              <p class="source"><span class="source__label">Источник:</span> <a href="https://learn.microsoft.com/en-us/office/vba/language/reference/operators" target="_blank" rel="noopener">Microsoft Learn — Operators</a>.</p>
+            </div>
+            <figure class="figure">
+              <button class="figure__zoom" type="button" aria-label="Увеличить фотографию кода на экране">
+                <img src="media/img/code-photo.jpg" width="1280" height="853" alt="Крупный план строк кода на экране монитора" loading="lazy">
+              </button>
+              <figcaption>Выражения читаются легче, когда порядок задан скобками. Фото: Markus Spiske, Wikimedia Commons, CC0.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-18" aria-labelledby="t18-title">
+          <div class="topic__head">
+            <span class="topic__num">18</span>
+            <h2 id="t18-title">Организация множественного выбора с помощью Select Case</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p><code>Select Case</code> проверяет одно выражение по нескольким вариантам и выполняет первую подходящую ветвь. Когда вариантов три и больше, конструкция читается лучше длинной цепочки <code>If…ElseIf</code>.</p>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>Оценка по баллам</span><span>VBA</span></div>
+                <pre><code><span class="kw">Select Case</span> score
+    <span class="kw">Case</span> Is &gt;= 90
+        result = "Отлично"
+    <span class="kw">Case</span> 70 To 89
+        result = "Хорошо"
+    <span class="kw">Case</span> 50 To 69
+        result = "Удовлетворительно"
+    <span class="kw">Case Else</span>
+        result = "Не сдано"
+<span class="kw">End Select</span></code></pre>
+              </div>
+              <p>В ветвях можно перечислять значения через запятую: <code>Case 1, 3, 5</code>, задавать диапазон <code>70 To 89</code> и условие <code>Is &gt;= 90</code>. Ветвь <code>Case Else</code> необязательна, но полезна как страховка от неожиданных значений.</p>
+              <p>Проверки идут сверху вниз; после выполнения одной ветви управление переходит за <code>End Select</code>. Поэтому порядок ветвей важен: широкий диапазон не должен перекрывать более точный.</p>
+              <div class="callout"><strong>Практика.</strong> Для выбора месяца отчёта удобно использовать <code>Select Case month</code> с ветвями по кварталам — код остаётся коротким и понятным.</div>
+              <p class="source"><span class="source__label">Источник:</span> <a href="https://learn.microsoft.com/en-us/office/vba/language/concepts/getting-started/using-select-case-statements" target="_blank" rel="noopener">Microsoft Learn — Using Select Case</a>.</p>
+            </div>
+            <figure class="figure figure--diagram">
+              <button class="figure__zoom" type="button" aria-label="Увеличить схему Select Case">
+                <img src="media/img/scheme-selectcase.svg" width="900" height="540" alt="Схема ветвления Select Case с четырьмя ветвями и End Select" loading="lazy">
+              </button>
+              <figcaption>Схема: одна проверка — несколько ветвей. Рисунок автора сайта.</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="topic" id="tema-19" aria-labelledby="t19-title">
+          <div class="topic__head">
+            <span class="topic__num">19</span>
+            <h2 id="t19-title">Управление выполнением и досрочное завершение циклов в VBA</h2>
+            <span class="topic__badge">моя тема</span>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Цикл должен иметь понятное условие выхода. Кроме обычного завершения, VBA позволяет выйти досрочно: <code>Exit For</code> и <code>Exit Do</code> прерывают текущий цикл, <code>Exit Sub</code> и <code>Exit Function</code> — всю процедуру.</p>
+              <table class="table">
+                <caption>Способы выйти из цикла</caption>
+                <thead><tr><th>Оператор</th><th>Что делает</th><th>Когда применять</th></tr></thead>
+                <tbody>
+                  <tr><td><code>Exit For</code></td><td>Прерывает цикл For</td><td>Найдено искомое значение</td></tr>
+                  <tr><td><code>Exit Do</code></td><td>Прерывает цикл Do</td><td>Достигнуто условие-стоп</td></tr>
+                  <tr><td><code>Exit Sub</code></td><td>Выход из процедуры</td><td>Обнаружена ошибка входных данных</td></tr>
+                  <tr><td><code>GoTo метка</code></td><td>Переход к метке</td><td>Аварийная обработка, не для обычной логики</td></tr>
+                </tbody>
+              </table>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>Поиск с досрочным выходом</span><span>VBA</span></div>
+                <pre><code><span class="kw">Dim</span> i <span class="kw">As</span> Long, found <span class="kw">As</span> Boolean
+found = False
+
+<span class="kw">For</span> i = 2 <span class="kw">To</span> 500
+    <span class="kw">If</span> Cells(i, 1).Value = target <span class="kw">Then</span>
+        found = True
+        <span class="kw">Exit For</span>              <span class="cm">' дальше искать не нужно</span>
+    <span class="kw">End If</span>
+<span class="kw">Next</span> i
+
+<span class="kw">If Not</span> found <span class="kw">Then</span>
+    MsgBox "Значение не найдено", vbExclamation
+<span class="kw">End If</span></code></pre>
+              </div>
+              <p>Во вложенных циклах <code>Exit For</code> выходит только из внутреннего цикла. Чтобы прервать оба, используют флаг и проверку во внешнем цикле — явный флаг читается лучше, чем <code>GoTo</code>.</p>
+              <div class="callout callout--warn"><strong>Защита от зацикливания.</strong> В цикле <code>Do</code> с условием <code>While</code> следите, чтобы переменная условия действительно менялась. Добавьте аварийный счётчик итераций.</div>
+              <p class="source"><span class="source__label">Источники:</span> <a href="https://learn.microsoft.com/en-us/office/vba/language/reference/statements" target="_blank" rel="noopener">Microsoft Learn — Statements</a>, <a href="https://en.wikipedia.org/wiki/Control_flow" target="_blank" rel="noopener">Control flow</a>.</p>
+            </div>
+            <figure class="figure figure--diagram">
+              <button class="figure__zoom" type="button" aria-label="Увеличить схему выхода из циклов">
+                <img src="media/img/scheme-loops.svg" width="900" height="540" alt="Схема цикла с условием и двумя выходами: обычным и досрочным" loading="lazy">
+              </button>
+              <figcaption>Схема: условие продолжения и досрочный выход. Рисунок автора сайта.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-20" aria-labelledby="t20-title">
+          <div class="topic__head">
+            <span class="topic__num">20</span>
+            <h2 id="t20-title">Разработка алгоритмов решения задач с повторяющимися действиями</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Повторяющиеся операции — основа автоматизации. Сначала действие описывают словами для одной строки, затем оборачивают в цикл и проверяют на трёх видах данных: обычных, граничных и пустых.</p>
+              <div class="steps">
+                <ol>
+                  <li>Определите границы данных: первая и последняя строка.</li>
+                  <li>Запишите действие для одной строки.</li>
+                  <li>Добавьте цикл и счётчики результата.</li>
+                  <li>Проверьте на 0 строк, 1 строке, 1000 строк.</li>
+                </ol>
+              </div>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>Сводка по категориям в Dictionary</span><span>VBA</span></div>
+                <pre><code><span class="kw">Dim</span> d <span class="kw">As Object</span>, lastRow <span class="kw">As</span> Long, i <span class="kw">As</span> Long
+<span class="kw">Dim</span> key <span class="kw">As</span> String
+<span class="kw">Set</span> d = CreateObject("Scripting.Dictionary")
+
+lastRow = Cells(Rows.Count, 1).End(xlUp).Row
+
+<span class="kw">For</span> i = 2 <span class="kw">To</span> lastRow
+    key = CStr(Cells(i, 1).Value)
+    <span class="kw">If</span> d.Exists(key) <span class="kw">Then</span>
+        d(key) = d(key) + Cells(i, 2).Value
+    <span class="kw">Else</span>
+        d.Add key, Cells(i, 2).Value
+    <span class="kw">End If</span>
+<span class="kw">Next</span> i</code></pre>
+              </div>
+              <p>Когда строк много, вместо обращения к каждой ячейке читают весь диапазон в массив — это ускоряет работу в десятки раз. Алгоритм при этом не меняется: тот же цикл, только по массиву.</p>
+              <div class="callout"><strong>Совет.</strong> Прогоняйте макрос на копии данных и сравнивайте итог с формулой <code>SUMIF</code> — это дешёвая проверка правильности цикла.</div>
+              <p class="source"><span class="source__label">Источники:</span> <a href="https://learn.microsoft.com/en-us/office/vba/language/reference/statements" target="_blank" rel="noopener">Statements</a>, <a href="https://en.wikipedia.org/wiki/Iteration" target="_blank" rel="noopener">Iteration</a>.</p>
+            </div>
+            <figure class="figure">
+              <button class="figure__zoom" type="button" aria-label="Увеличить фотографию рук на клавиатуре">
+                <img src="media/img/typing-hands.jpg" width="1280" height="854" alt="Руки на клавиатуре ноутбука" loading="lazy">
+              </button>
+              <figcaption>Одна и та же операция, повторённая для каждой строки, — суть цикла. Фото: Shixart1985, Wikimedia Commons, CC BY 2.0.</figcaption>
+            </figure>
+            <figure class="topic-video">
+              <video controls preload="metadata" poster="media/img/video-excel-format.jpg" width="960" height="540">
+                <source src="media/video/excel-format.mp4" type="video/mp4">
+                Ваш браузер не поддерживает MP4. <a href="media/video/excel-format.mp4">Скачать видео</a>.
+              </video>
+              <figcaption>Видео: форматирование текста в Excel — ПРОПНАЧ, СТРОЧН и Power Query. Русская озвучка и субтитры; практический пример по мотивам Umulhidayah, Wikimedia Commons, CC BY-SA 4.0.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-21" aria-labelledby="t21-title">
+          <div class="topic__head">
+            <span class="topic__num">21</span>
+            <h2 id="t21-title">Формирование требований к разработке циклических алгоритмов</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Требования к циклу — это ответы на вопросы до написания кода. Они защищают от бесконечных циклов и неверных границ.</p>
+              <table class="table">
+                <caption>Чек-лист требований</caption>
+                <thead><tr><th>Требование</th><th>Вопрос</th><th>Пример ответа</th></tr></thead>
+                <tbody>
+                  <tr><td>Вход</td><td>Какие данные обрабатываем?</td><td>Столбцы A–D, строки 2…N</td></tr>
+                  <tr><td>Выход</td><td>Что и куда записываем?</td><td>Итог в F2, сводка на лист «Свод»</td></tr>
+                  <tr><td>Границы</td><td>Включаются ли края?</td><td>Период с 1-го по последний день включительно</td></tr>
+                  <tr><td>Завершение</td><td>Почему цикл остановится?</td><td>Счётчик строк или пустая ячейка</td></tr>
+                  <tr><td>Пустые данные</td><td>Что если строк нет?</td><td>Сообщение «Нет данных», выход</td></tr>
+                  <tr><td>Ограничение</td><td>Максимум итераций?</td><td>Не более 100 000, иначе стоп</td></tr>
+                </tbody>
+              </table>
+              <p>Хорошее требование проверяемо: его можно превратить в тест. «Цикл обрабатывает все строки» — плохо; «цикл выполняется ровно N−1 раз, где N — номер последней непустой строки» — хорошо.</p>
+              <div class="callout"><strong>Инвариант цикла.</strong> Сформулируйте, что верно перед каждой итерацией: например, «сумма в переменной равна сумме первых i−1 строк». Это помогает найти ошибку в границах.</div>
+              <p class="source"><span class="source__label">Источники:</span> <a href="https://en.wikipedia.org/wiki/Software_requirements" target="_blank" rel="noopener">Software requirements</a>, <a href="https://en.wikipedia.org/wiki/Loop_invariant" target="_blank" rel="noopener">Loop invariant</a>.</p>
+            </div>
+            <figure class="figure figure--diagram">
+              <button class="figure__zoom" type="button" aria-label="Увеличить схему требований к циклу">
+                <img src="media/img/scheme-requirements.svg" width="900" height="540" alt="Схема: вход, условие, тело цикла, выход и ограничение итераций" loading="lazy">
+              </button>
+              <figcaption>Схема: требования фиксируются до кода. Рисунок автора сайта.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-22" aria-labelledby="t22-title">
+          <div class="topic__head">
+            <span class="topic__num">22</span>
+            <h2 id="t22-title">Управление средой Excel: программная работа с объектом Application</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p><code>Application</code> — корень объектной модели Excel. Через него управляют пересчётом, обновлением экрана, предупреждениями и событиями. Отключение лишнего на время макроса ускоряет работу в разы.</p>
+              <table class="table">
+                <caption>Свойства Application</caption>
+                <thead><tr><th>Свойство</th><th>Что делает</th><th>Зачем</th></tr></thead>
+                <tbody>
+                  <tr><td><code>ScreenUpdating</code></td><td>Перерисовка экрана</td><td>Отключить для скорости</td></tr>
+                  <tr><td><code>Calculation</code></td><td>Режим пересчёта формул</td><td><code>xlCalculationManual</code></td></tr>
+                  <tr><td><code>DisplayAlerts</code></td><td>Системные окна подтверждения</td><td>Убрать вопросы при закрытии</td></tr>
+                  <tr><td><code>StatusBar</code></td><td>Строка состояния</td><td>Показать прогресс</td></tr>
+                  <tr><td><code>EnableEvents</code></td><td>События книги</td><td>Не вызывать обработчики</td></tr>
+                </tbody>
+              </table>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>Быстрый макрос с восстановлением настроек</span><span>VBA</span></div>
+                <pre><code><span class="kw">Sub</span> БыстроСОбработкой()
+    <span class="kw">With</span> Application
+        .ScreenUpdating = False
+        .Calculation = xlCalculationManual
+        .DisplayAlerts = False
+        .StatusBar = "Обработка…"
+
+        <span class="cm">' … код обработки данных …</span>
+
+        .StatusBar = False
+        .DisplayAlerts = True
+        .Calculation = xlCalculationAutomatic
+        .ScreenUpdating = True
+    <span class="kw">End With</span>
+<span class="kw">End Sub</span></code></pre>
+              </div>
+              <div class="callout callout--warn"><strong>Восстанавливайте настройки.</strong> Если макрос упадёт с ошибкой, отключённый пересчёт останется включённым. Оборачивайте изменение настроек в обработчик ошибок и возвращайте значения в любом случае.</div>
+              <p class="source"><span class="source__label">Источник:</span> <a href="https://learn.microsoft.com/en-us/office/vba/api/excel.application(object)" target="_blank" rel="noopener">Microsoft Learn — Application object</a>.</p>
+            </div>
+            <figure class="figure figure--diagram">
+              <button class="figure__zoom" type="button" aria-label="Увеличить схему объектной модели Excel">
+                <img src="media/img/scheme-objectmodel.svg" width="900" height="540" alt="Схема объектной модели: Application, Workbook, Worksheet, Range" loading="lazy">
+              </button>
+              <figcaption>Схема: Application — корень объектной модели. Рисунок автора сайта.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-23" aria-labelledby="t23-title">
+          <div class="topic__head">
+            <span class="topic__num">23</span>
+            <h2 id="t23-title">Объект Worksheet: управление рабочими листами Excel</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p><code>Worksheet</code> — рабочий лист. Через него добавляют и удаляют листы, переименовывают, скрывают, копируют и защищают их. Обращаться к листу лучше по имени: <code>Worksheets("Продажи")</code>.</p>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>Создание листа сводки</span><span>VBA</span></div>
+                <pre><code><span class="kw">Dim</span> ws <span class="kw">As</span> Worksheet
+<span class="kw">Dim</span> name <span class="kw">As</span> String
+name = "Свод " &amp; Format(Date, "yyyy-mm")
+
+<span class="kw">On Error Resume Next</span>
+<span class="kw">Set</span> ws = Worksheets(name)
+<span class="kw">On Error GoTo 0</span>
+
+<span class="kw">If</span> ws <span class="kw">Is Nothing Then</span>
+    <span class="kw">Set</span> ws = Worksheets.Add(After:=Worksheets(Worksheets.Count))
+    ws.Name = name
+<span class="kw">End If</span>
+
+ws.Range("A1").Value = "Сводка за " &amp; Format(Date, "mmmm yyyy")
+ws.UsedRange.Columns.AutoFit</code></pre>
+              </div>
+              <p>Проверка существования листа через <code>On Error Resume Next</code> — типовой приём: повторный запуск макроса не должен создавать дубликаты. Удаление листа необратимо, поэтому его закрывают подтверждением <code>DisplayAlerts</code> или проверкой имени.</p>
+              <table class="table">
+                <caption>Частые операции с листом</caption>
+                <thead><tr><th>Задача</th><th>Код</th></tr></thead>
+                <tbody>
+                  <tr><td>Добавить</td><td><code>Worksheets.Add</code></td></tr>
+                  <tr><td>Переименовать</td><td><code>ws.Name = "..."</code></td></tr>
+                  <tr><td>Скрыть</td><td><code>ws.Visible = xlSheetHidden</code></td></tr>
+                  <tr><td>Копировать</td><td><code>ws.Copy After:=...</code></td></tr>
+                  <tr><td>Защитить</td><td><code>ws.Protect "пароль"</code></td></tr>
+                </tbody>
+              </table>
+              <p class="source"><span class="source__label">Источник:</span> <a href="https://learn.microsoft.com/en-us/office/vba/api/excel.worksheet" target="_blank" rel="noopener">Microsoft Learn — Worksheet object</a>.</p>
+            </div>
+            <figure class="figure">
+              <button class="figure__zoom" type="button" aria-label="Увеличить скриншот вкладок листов">
+                <img src="media/img/calc-sheets.png" width="1014" height="609" alt="Окно электронной таблицы с несколькими вкладками листов внизу" loading="lazy">
+              </button>
+              <figcaption>Каждая вкладка — объект Worksheet. Скриншот: Vanger, Wikimedia Commons, LGPL 3.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="topic" id="tema-24" aria-labelledby="t24-title">
+          <div class="topic__head">
+            <span class="topic__num">24</span>
+            <h2 id="t24-title">Программная обработка ячеек и диапазонов средствами VBA</h2>
+          </div>
+          <div class="topic__body">
+            <div class="topic__prose">
+              <p>Ячейка и диапазон — объект <code>Range</code>. С ним читают и записывают значения, задают формулы и формат, копируют и ищут. Ссылку на диапазон задают адресом, через <code>Cells</code>, <code>Offset</code> и <code>Resize</code>.</p>
+              <table class="table">
+                <caption>Способы обратиться к диапазону</caption>
+                <thead><tr><th>Запись</th><th>Что означает</th></tr></thead>
+                <tbody>
+                  <tr><td><code>Range("A1:C5")</code></td><td>Блок по адресу</td></tr>
+                  <tr><td><code>Cells(3, 2)</code></td><td>Строка 3, столбец 2</td></tr>
+                  <tr><td><code>Range("A1").Offset(2, 0)</code></td><td>Сдвиг на 2 строки вниз</td></tr>
+                  <tr><td><code>Range("A1").Resize(5, 3)</code></td><td>Блок 5×3 от A1</td></tr>
+                  <tr><td><code>Range("A1").End(xlDown)</code></td><td>Крайняя заполненная ячейка</td></tr>
+                </tbody>
+              </table>
+              <div class="codeblock">
+                <div class="codeblock__head"><span>Итоговая строка и формат</span><span>VBA</span></div>
+                <pre><code><span class="kw">Dim</span> lastRow <span class="kw">As</span> Long
+lastRow = Cells(Rows.Count, 1).End(xlUp).Row
+
+<span class="kw">With</span> Range(Cells(2, 4), Cells(lastRow, 4))
+    .Formula = "=B2*C2"                 <span class="cm">' относительная ссылка</span>
+    .NumberFormat = "#,##0.00"
+    .Interior.Color = RGB(223, 243, 230)
+    .Font.Bold = True
+<span class="kw">End With</span>
+
+Range("F1").Formula = "=SUM(D2:D" &amp; lastRow &amp; ")"</code></pre>
+              </div>
+              <p>Свойство <code>Value</code> возвращает значение, <code>Formula</code> — формулу, <code>Text</code> — отображаемый текст. Для больших блоков используйте <code>Value2</code> и массивы: одна операция чтения вместо тысяч обращений к ячейкам.</p>
+              <div class="callout"><strong>Итог курса.</strong> Макрос — это последовательность понятных шагов: определить данные, пройти по ним циклом, обработать и записать результат. Оформление и скорость — следующий шаг после правильности.</div>
+              <p class="source"><span class="source__label">Источник:</span> <a href="https://learn.microsoft.com/en-us/office/vba/api/excel.range(object)" target="_blank" rel="noopener">Microsoft Learn — Range object</a>.</p>
+            </div>
+            <figure class="figure">
+              <button class="figure__zoom" type="button" aria-label="Увеличить скриншот таблицы с формулами">
+                <img src="media/img/calc-sum.png" width="1280" height="716" alt="Электронная таблица с числами, формулой суммы и строкой итогов" loading="lazy">
+              </button>
+              <figcaption>Диапазон как объект: значения, формулы и формат. Скриншот: Arlo Barnes, Wikimedia Commons, CC0.</figcaption>
+            </figure>
+          </div>
+        </section>
+        </div>
+
+        <nav class="topic-nav" aria-label="Переход между темами">
+          <button class="btn" type="button" id="prev-topic">← Предыдущая</button>
+          <button class="btn btn--primary" type="button" id="next-topic">Следующая →</button>
+        </nav>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer__author"><strong>Хан Анастасия Евгеньевна</strong> · группа 2-ПВТ-25-2 · СРС 1.4, РО 1.4 · 2026–2027</p>
+      <p class="footer__sources">
+        Источники: <a href="https://learn.microsoft.com/en-us/office/vba/api/overview/excel" target="_blank" rel="noopener">Microsoft Learn — VBA</a> ·
+        <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>
+      </p>
+    </footer>
+  </div>
+
+  <button class="to-top" id="to-top" type="button" aria-label="Наверх" hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <div class="modal" id="img-modal" role="dialog" aria-modal="true" aria-label="Просмотр иллюстрации" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__box">
+      <button class="modal__close" type="button" data-modal-close aria-label="Закрыть">×</button>
+      <img class="modal__img" id="modal-img" src="media/img/favicon.svg" alt="">
+      <p class="modal__caption" id="modal-caption"></p>
+    </div>
+  </div>
+</body>
+</html>

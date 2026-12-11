@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Объектная модель Excel</title>
+  <desc id="d">Иерархия объектов Excel: Application, Workbook, Worksheet, Range и примеры их свойств.</desc>
+  <rect width="900" height="540" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1c2b">Объектная модель Excel</text>
+  <text x="40" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#5f7a8f">Код обращается к приложению сверху вниз: Application → Workbook → Worksheet → Range</text>
+
+  <!-- Application -->
+  <rect x="60" y="96" width="300" height="64" rx="12" fill="#0284c7"/>
+  <text x="80" y="122" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#ffffff">Application</text>
+  <text x="80" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#e0f2fe">всё приложение Excel</text>
+  <path d="M210 160 V192" stroke="#9db8cc" stroke-width="2" fill="none" marker-end="url(#ao)"/>
+
+  <!-- Workbook -->
+  <rect x="60" y="194" width="300" height="64" rx="12" fill="#0ea5e9"/>
+  <text x="80" y="220" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#ffffff">Workbook</text>
+  <text x="80" y="243" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#e0f2fe">открытая книга (.xlsm)</text>
+  <path d="M210 258 V290" stroke="#9db8cc" stroke-width="2" fill="none" marker-end="url(#ao)"/>
+
+  <!-- Worksheet -->
+  <rect x="60" y="292" width="300" height="64" rx="12" fill="#2563eb"/>
+  <text x="80" y="318" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#ffffff">Worksheet</text>
+  <text x="80" y="341" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#dbeafe">рабочий лист</text>
+  <path d="M210 356 V388" stroke="#9db8cc" stroke-width="2" fill="none" marker-end="url(#ao)"/>
+
+  <!-- Range -->
+  <rect x="60" y="390" width="300" height="64" rx="12" fill="#2563eb"/>
+  <text x="80" y="416" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#ffffff">Range</text>
+  <text x="80" y="439" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#e0f2fe">ячейка или диапазон</text>
+
+  <defs>
+    <marker id="ao" markerWidth="10" markerHeight="10" refX="7" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#9db8cc"/></marker>
+  </defs>
+
+  <!-- Properties -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="420" y="96" width="440" height="64" rx="10" fill="#f2f8fc" stroke="#cfdfec"/>
+    <text x="438" y="120" font-size="11" font-weight="700" fill="#075985">ПРИМЕРЫ</text>
+    <text x="438" y="142" font-family="Consolas, Courier New, monospace" font-size="11" fill="#12283a">ScreenUpdating = False · DisplayAlerts = False</text>
+
+    <rect x="420" y="194" width="440" height="64" rx="10" fill="#f2f8fc" stroke="#cfdfec"/>
+    <text x="438" y="218" font-size="11" font-weight="700" fill="#0b4a6f">ПРИМЕРЫ</text>
+    <text x="438" y="240" font-family="Consolas, Courier New, monospace" font-size="11" fill="#12283a">ThisWorkbook · ActiveWorkbook · .Save · .Close</text>
+
+    <rect x="420" y="292" width="440" height="64" rx="10" fill="#f2f8fc" stroke="#cfdfec"/>
+    <text x="438" y="316" font-size="11" font-weight="700" fill="#1e40af">ПРИМЕРЫ</text>
+    <text x="438" y="338" font-family="Consolas, Courier New, monospace" font-size="11" fill="#12283a">Worksheets("Отчёт") · .UsedRange · .Name</text>
+
+    <rect x="420" y="390" width="440" height="64" rx="10" fill="#f2f8fc" stroke="#cfdfec"/>
+    <text x="438" y="414" font-size="11" font-weight="700" fill="#1e40af">ПРИМЕРЫ</text>
+    <text x="438" y="436" font-family="Consolas, Courier New, monospace" font-size="11" fill="#12283a">.Value · .Formula · .Offset(1, 0) · .Resize(10, 3)</text>
+  </g>
+
+  <!-- Note -->
+  <rect x="60" y="476" width="800" height="44" rx="10" fill="#eef7fd" stroke="#7dd3fc"/>
+  <text x="78" y="503" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1e3a52">Свойства меняют состояние объекта, методы выполняют действие. Полный путь можно сокращать, но явный путь надёжнее.</text>
+</svg>

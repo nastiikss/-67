@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-labelledby="t d">
+  <title id="t">Декомпозиция задач автоматизации</title>
+  <desc id="d">Дерево задач: от общей задачи автоматизации отчёта к четырём этапам с конкретными действиями.</desc>
+  <rect width="900" height="520" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1c2b">От цели — к задачам</text>
+  <text x="40" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#5f7a8f">Крупную задачу делим на проверяемые шаги: каждый можно сделать и протестировать отдельно</text>
+
+  <!-- Root -->
+  <rect x="310" y="96" width="280" height="64" rx="12" fill="#0284c7"/>
+  <text x="450" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Автоматизация отчёта</text>
+  <text x="450" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#e0f2fe" text-anchor="middle">ежемесячная сводка продаж</text>
+
+  <!-- Connectors -->
+  <path d="M450 160 V196 M120 196 H780 M120 196 V224 M340 196 V224 M560 196 V224 M780 196 V224" fill="none" stroke="#9db8cc" stroke-width="2"/>
+
+  <!-- Step cards -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <!-- 1 -->
+    <rect x="48" y="224" width="144" height="190" rx="12" fill="#f2f8fc" stroke="#cfdfec" stroke-width="1.5"/>
+    <circle cx="72" cy="250" r="12" fill="#0284c7"/>
+    <text x="72" y="255" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+    <text x="92" y="255" font-size="13" font-weight="700" fill="#071623">Сбор данных</text>
+    <text x="64" y="284" font-size="11.5" fill="#526c82">• список файлов</text>
+    <text x="64" y="305" font-size="11.5" fill="#526c82">• проверка листов</text>
+    <text x="64" y="326" font-size="11.5" fill="#526c82">• диапазон строк</text>
+    <text x="64" y="347" font-size="11.5" fill="#526c82">• формат дат</text>
+    <text x="64" y="382" font-size="10.5" fill="#0284c7" font-weight="700">Результат:</text>
+    <text x="64" y="398" font-size="10.5" fill="#5f7a8f">массив строк</text>
+
+    <!-- 2 -->
+    <rect x="268" y="224" width="144" height="190" rx="12" fill="#f2f8fc" stroke="#cfdfec" stroke-width="1.5"/>
+    <circle cx="292" cy="250" r="12" fill="#0ea5e9"/>
+    <text x="292" y="255" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+    <text x="312" y="255" font-size="13" font-weight="700" fill="#071623">Обработка</text>
+    <text x="284" y="284" font-size="11.5" fill="#526c82">• фильтр периода</text>
+    <text x="284" y="305" font-size="11.5" fill="#526c82">• группировка</text>
+    <text x="284" y="326" font-size="11.5" fill="#526c82">• суммы и итоги</text>
+    <text x="284" y="347" font-size="11.5" fill="#526c82">• отбраковка</text>
+    <text x="284" y="382" font-size="10.5" fill="#0ea5e9" font-weight="700">Результат:</text>
+    <text x="284" y="398" font-size="10.5" fill="#5f7a8f">сводная таблица</text>
+
+    <!-- 3 -->
+    <rect x="488" y="224" width="144" height="190" rx="12" fill="#f2f8fc" stroke="#cfdfec" stroke-width="1.5"/>
+    <circle cx="512" cy="250" r="12" fill="#2563eb"/>
+    <text x="512" y="255" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+    <text x="532" y="255" font-size="13" font-weight="700" fill="#071623">Отчёт</text>
+    <text x="504" y="284" font-size="11.5" fill="#526c82">• шаблон листа</text>
+    <text x="504" y="305" font-size="11.5" fill="#526c82">• заголовки</text>
+    <text x="504" y="326" font-size="11.5" fill="#526c82">• диаграмма</text>
+    <text x="504" y="347" font-size="11.5" fill="#526c82">• имя файла</text>
+    <text x="504" y="382" font-size="10.5" fill="#2563eb" font-weight="700">Результат:</text>
+    <text x="504" y="398" font-size="10.5" fill="#5f7a8f">готовый .xlsx</text>
+
+    <!-- 4 -->
+    <rect x="708" y="224" width="144" height="190" rx="12" fill="#f2f8fc" stroke="#cfdfec" stroke-width="1.5"/>
+    <circle cx="732" cy="250" r="12" fill="#2563eb"/>
+    <text x="732" y="255" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+    <text x="752" y="255" font-size="13" font-weight="700" fill="#071623">Проверка</text>
+    <text x="724" y="284" font-size="11.5" fill="#526c82">• контрольные</text>
+    <text x="724" y="305" font-size="11.5" fill="#526c82">  суммы</text>
+    <text x="724" y="326" font-size="11.5" fill="#526c82">• повторный</text>
+    <text x="724" y="347" font-size="11.5" fill="#526c82">  запуск</text>
+    <text x="724" y="382" font-size="10.5" fill="#2563eb" font-weight="700">Результат:</text>
+    <text x="724" y="398" font-size="10.5" fill="#5f7a8f">акт проверки</text>
+  </g>
+
+  <!-- Bottom note -->
+  <rect x="40" y="444" width="820" height="58" rx="12" fill="#eef7fd" stroke="#7dd3fc" stroke-width="1.5"/>
+  <text x="62" y="470" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1e3a52">Каждая задача формулируется глаголом: «собрать», «отфильтровать», «сформировать», «проверить».</text>
+  <text x="62" y="490" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1e3a52">Так задачи становятся основой для процедур VBA и пунктов тест-плана.</text>
+</svg>
